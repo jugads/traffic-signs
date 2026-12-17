@@ -8,6 +8,9 @@ PyTorch CNN for classifying cropped traffic sign images.
 | `data.py` | Loads class-per-folder images, augmentation, stratified val split, optional class balancing |
 | `train.py` | AdamW + OneCycle LR, label smoothing, early stopping, saves `runs/<name>/best.pt` |
 | `predict.py` | Top-k predictions for images or folders |
+| `prepare_gtsrb.py` | Arranges the official GTSRB download into train/val/test folders |
+
+Findings and decisions so far: [`research_log.md`](research_log.md).
 
 ## Setup
 ```
@@ -21,6 +24,10 @@ data/train/<class_name>/*.png    required
 data/val/<class_name>/*.png      optional, otherwise 15% of train is held out (--val-frac)
 data/test/<class_name>/*.png     optional, evaluated once with the best checkpoint
 ```
+Official GTSRB release: unzip it into `data/raw/` and run `python prepare_gtsrb.py data/raw data/gtsrb`
+(see the script for download links). It builds train/val/test folders and holds out whole physical signs for
+val, so there is no near-duplicate leakage.
+
 Kaggle GTSRB: point `--data` at the folder containing `Train/` (classes 0–42). Its `Test/` is a flat
 folder labelled by `Test.csv`, so it's skipped. Note: GTSRB `Train/` contains ~30 consecutive frames of each
 physical sign, so a random val split leaks near-duplicates and inflates val accuracy. Report the official test set.
